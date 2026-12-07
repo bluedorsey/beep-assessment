@@ -1,7 +1,7 @@
 {
  "M018": "Hello, sorry for the trouble. If the money was debited but the payment failed, it is auto-reversed to your account within 5-7 working days. Please share your UPI transaction ID so we can check it. We cannot promise an instant refund.",
- "M012": "Namaste, refund tabhi mil sakta hai jab purchase ko 7 din se kam hue hon aur course ka 30% se kam hissa dekha ho. Aapne 3 din pehle liya hai, to hum aapka watch progress check karke batayenge. Agar 30% se zyada dekha hai, to hum course switch kar sakte hain.",
- "M013": "Hello, sorry for the delay. Your certificate is issued within 24 hours of passing the final test. If it has been longer than that, please share your registered name and phone number so we can check it. Name corrections take 48 hours.",
+ "M012": "Namaste, purchase ke 7 din ke andar poora refund milta hai, agar course 30% se kam dekha ho. Aapne 3 din pehle liya hai, to hum aapka watch progress check karenge. Agar 30% ya zyada dekha hai, to refund nahi milega, par hum course switch offer karenge.",
+ "M013": "Hello, sorry for the trouble. Certificates are issued within 24 hours of passing the final test. If it has been longer than that, please share your registered name and phone number so we can check it.",
  "M006": "Namaste, hum aapki login problem samajh sakte hain. Kripya apna registered phone number bhejiye aur batayiye ki OTP kab se nahi aa raha. Hum check karke aapko jaldi batayenge.",
  "M095": "Namaste, hume khed hai ki course nahi khul raha. Kripya apna registered phone number aur app ka version bhejiye. Sath hi screenshot bhi bhej dein, taaki hum jaldi problem dekh sakein.",
  "M024": "Namaste, abhi EMI ka option available nahi hai. Data Analytics Pro course ki price Rs 1,499 hai aur baaki courses Rs 249 prati course hain. Abhi koi discount code bhi nahi chal raha.",
