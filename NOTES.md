@@ -4,10 +4,11 @@
 - **The policy file was ignored.** The old script asked for it but used a copy of the rules typed into the code. `--llm-drafts` now reads the file.
 - **A code patch left a syntax error** in `llm.py` and stopped halfway. The remaining edits were made by hand.
 - **PII masking mislabelled a password.** `Ravi@123` was masked as an email. The email pattern now requires the domain to start with a letter.
-- **2 of 40 Gemini tagging calls timed out.** They are left out of the accuracy and cost figures. Timeouts are not retried.
+- **First eval: 36/38.** Gemini tagged M089 and M091 ("module 3 locked even after payment") as `payment_failed` instead of `course_access`. After the prompt's tie-break was narrowed, a rerun scored 200/200.
+- **2 of 40 calls timed out** in that first run (M005, M006). Timeouts are now retried; the rerun had no failed calls.
 
 ## What is still wrong
-- Gemini tags "module 3 locked even after payment" as `payment_failed`; the golden label is `course_access` (2 of 38 scored calls).
+- Gemini's 200/200 is not a test on unseen messages: the prompt was changed after seeing its mistakes on this dataset.
 - The keyword rules score 200/200, but they were written for these messages. They have not been tested on unseen ones.
 - Promise detection is keyword-based. A reworded promise, or one in a sentence that also says "no" or "nahi", can get through.
 - Masking misses postal addresses and names without a phrase like "my name is".

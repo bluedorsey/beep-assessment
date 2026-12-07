@@ -80,8 +80,8 @@ COST.md             cost estimate
 ## Results and limits
 
 - The keyword rules match the golden labels on all 200 messages. They were written for these messages, so this does not show how they do on new ones.
-- Gemini on its own matched 36 of 38 golden labels (94.7%) on 2026-12-07; 2 more calls timed out. Both misses were "module 3 locked even after payment", tagged `payment_failed` instead of `course_access`.
-- Measured cost is about $0.10 per 1,000 messages tagged by Gemini, or $0.32 with a draft for each. See `COST.md`.
+- Gemini on its own matched all 200 golden labels on 2026-12-07. Its prompt was adjusted after an earlier run missed M089 and M091 (36 of 38), so this is not a test on unseen messages.
+- Measured cost is about $0.11 per 1,000 messages tagged by Gemini, or $0.34 with a draft for each. See `COST.md`.
 - Promise detection is keyword-based and can miss a reworded promise. Read AI drafts before sending them.
 - Masking misses postal addresses and names without a cue phrase.
 - Politeness and reply language are not checked automatically.

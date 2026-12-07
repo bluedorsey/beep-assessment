@@ -13,4 +13,5 @@ message_id    intent    draft_reply
 - Only 10 selected messages should have draft replies.
 - Remaining 190 draft_reply cells should be empty.
 
-this was the delivery
+this was the delivery reverify these
+
