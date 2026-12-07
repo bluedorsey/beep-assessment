@@ -1,0 +1,7 @@
+[project]
+name = "beep-assesment"
+version = "0.1.0"
+description = "Support inbox tagger: sorts English and Hinglish student messages into 8 intents with keyword rules and a Gemini 3.5 Flash-Lite fallback, drafts policy-checked replies, masks personal data, and reports accuracy and cost."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
