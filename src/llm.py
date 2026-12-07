@@ -18,7 +18,7 @@ CLASSIFY_SYSTEM = """You tag WhatsApp support messages for Pehla Kadam, an onlin
 Choose exactly ONE intent for the message.
 
 Intents:
-- payment_failed: payment failed, pending, or money debited/deducted without getting access.
+- payment_failed: the message says the payment or transaction failed or is pending, or that money was debited/deducted (paisa kat gaya).
 - refund_request: wants a refund, cancellation, money back, or asks how refunds work.
 - certificate_not_received: certificate missing, late, or its download link does not work, after finishing the course/test.
 - login_issue: cannot log in, OTP or reset email not coming, user not found, logged out repeatedly.
@@ -27,7 +27,7 @@ Intents:
 - job_guarantee_question: asks about jobs, placement, internship, or whether companies will call after the course.
 - stop_messages: STOP, unsubscribe, remove my number, do not send messages.
 
-Tie-breaks: money taken but no access -> payment_failed. Certificate plus jobs question -> job_guarantee_question."""
+Tie-breaks: money debited and no access -> payment_failed. Something locked or not opening "after payment", with no failed, pending or debited money mentioned -> course_access. Certificate plus jobs question -> job_guarantee_question."""
 
 DRAFT_SYSTEM = """You write WhatsApp support replies for Pehla Kadam, a fictional online course company.
 Follow this policy:
@@ -51,7 +51,7 @@ def api_key():
 
 
 def post(req, waits=(5, 15, 45)):
-    """Send the request, backing off when rate limited or the service is busy."""
+    """Send the request, backing off when rate limited, busy, timed out or disconnected."""
     for wait in (*waits, None):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -59,7 +59,10 @@ def post(req, waits=(5, 15, 45)):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 503) or wait is None:
                 raise RuntimeError(f"Gemini HTTP {e.code}: {e.read().decode(errors='replace')[:300]}") from e
-            time.sleep(wait)
+        except (TimeoutError, urllib.error.URLError) as e:
+            if wait is None:
+                raise RuntimeError(f"Gemini unreachable: {e}") from e
+        time.sleep(wait)
 
 
 def generate(system, user, **config):
