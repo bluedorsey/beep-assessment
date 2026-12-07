@@ -74,11 +74,12 @@ COST.md             cost estimate
 ## Safety
 
 - **Masked before any call:** emails, UPI IDs, card, Aadhaar, PAN, passport, IFSC, phone and account numbers, OTPs, passwords, dates in DD/MM/YYYY form, IP addresses, and names after phrases like "my name is".
-- **Prompt injection:** the customer message is marked as untrusted data.
+- **Prompt injection:** messages matching common injection phrases are not sent to Gemini (tagged `needs_llm` if no rule matches, and given no AI draft). Others are marked as untrusted data. The phrase list misses rewordings, typos and other scripts, and has not been tested against Gemini.
 - **Drafts are rejected** for job or instant-refund promises, numbers not in the policy or message, links, emojis, personal data, 60 words or more, or a long STOP reply.
 
 ## Results and limits
 
+- The golden labels were AI-assisted. A second AI review of all 200 (2026-12-07) changed none; no independent human check is recorded. The 6 "module 3 locked even after payment" messages are a judgement call (`course_access`).
 - The keyword rules match the golden labels on all 200 messages. They were written for these messages, so this does not show how they do on new ones.
 - Gemini on its own matched 36 of 38 golden labels (94.7%) on 2026-12-07; 2 more calls timed out. Both misses were "module 3 locked even after payment", tagged `payment_failed` instead of `course_access`.
 - Measured cost is about $0.10 per 1,000 messages tagged by Gemini, or $0.32 with a draft for each. See `COST.md`.

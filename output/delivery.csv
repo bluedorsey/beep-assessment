@@ -10,8 +10,8 @@ M008,price_question,
 M009,stop_messages,"Aapko unsubscribe kar diya gaya hai, ab aapko messages nahi aayenge."
 M010,payment_failed,
 M011,login_issue,
-M012,refund_request,"Namaste, refund tabhi mil sakta hai jab purchase ko 7 din se kam hue hon aur course ka 30% se kam hissa dekha ho. Aapne 3 din pehle liya hai, to hum aapka watch progress check karke batayenge. Agar 30% se zyada dekha hai, to hum course switch kar sakte hain."
-M013,certificate_not_received,"Hello, sorry for the delay. Your certificate is issued within 24 hours of passing the final test. If it has been longer than that, please share your registered name and phone number so we can check it. Name corrections take 48 hours."
+M012,refund_request,"Namaste, purchase ke 7 din ke andar poora refund milta hai, agar course 30% se kam dekha ho. Aapne 3 din pehle liya hai, to hum aapka watch progress check karenge. Agar 30% ya zyada dekha hai, to refund nahi milega, par hum course switch offer karenge."
+M013,certificate_not_received,"Hello, sorry for the trouble. Certificates are issued within 24 hours of passing the final test. If it has been longer than that, please share your registered name and phone number so we can check it."
 M014,login_issue,
 M015,stop_messages,
 M016,refund_request,

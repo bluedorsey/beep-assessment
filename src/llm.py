@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from guardrails import clean_input, draft_problems
+from guardrails import clean_input, draft_problems, looks_like_injection
 from rules import INTENTS
 
 UNTRUSTED = """
@@ -91,7 +91,9 @@ def generate(system, user, **config):
 
 
 def wrap(text):
-    """Mask private data and fence the message so it can't close the tags itself."""
+    """Refuse suspected injections, then mask private data and fence the message so it can't close the tags."""
+    if looks_like_injection(text):  # both callers leave the message for a human
+        raise RuntimeError("possible prompt injection, not sent to Gemini")
     return f"<message>{clean_input(text).replace('<', '(').replace('>', ')')}</message>"
 
 
