@@ -74,7 +74,7 @@ COST.md             cost estimate
 ## Safety
 
 - **Masked before any call:** emails, UPI IDs, card, Aadhaar, PAN, passport, IFSC, phone and account numbers, OTPs, passwords, dates in DD/MM/YYYY form, IP addresses, and names after phrases like "my name is".
-- **Prompt injection:** the customer message is marked as untrusted data.
+- **Prompt injection:** messages matching common injection phrases are not sent to Gemini (tagged `needs_llm` if no rule matches, and given no AI draft). Others are marked as untrusted data. The phrase list misses rewordings, typos and other scripts, and has not been tested against Gemini.
 - **Drafts are rejected** for job or instant-refund promises, numbers not in the policy or message, links, emojis, personal data, 60 words or more, or a long STOP reply.
 
 ## Results and limits
