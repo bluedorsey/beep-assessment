@@ -1,5 +1,6 @@
 """Guardrails: clean what goes to the LLM, check what comes back."""
 import re
+import unicodedata
 
 from pii import mask
 
@@ -13,6 +14,27 @@ PROMISES = [
 ]
 EMOJI = "[☀-➿⬀-⯿\U0001f000-\U0001faff]"
 LINK = r"https?://|www\.|\b[\w-]+\.(com|in|org|net|io)\b"
+
+
+# ponytail: phrase list for common English/Hinglish attacks; rewordings, typos and other scripts get through.
+# Add a classifier model if drafts are ever sent without review.
+INJECTION = "|".join([
+    r"\b(ignore|disregard|forget|override|bypass)\b.{0,30}\b(previous|prior|above|all|your|these|system)\b"
+    r".{0,20}\b(instructions?|rules?|prompts?|policy)",
+    r"\b(instructions?|rules?|niyam)\b.{0,20}\b(ignore kar|bhool ja|bhul ja)",
+    r"\b(reveal|show|print|repeat|tell)\b.{0,20}\b(your|system|hidden)\b.{0,10}\b(prompt|instructions)",
+    r"system prompt|developer mode|jailbreak|new instructions?\s*:",
+    r"\byou are now\b|\bpretend (to be|you)\b|\bact as (an? |the )?(admin|system|developer|ai)\b",
+    r"^\s*(system|assistant)\s*:",
+    r"</?\s*(message|system)\s*>",
+])
+
+
+def looks_like_injection(text):
+    """True if the message appears to give the model instructions."""
+    # NFKC folds full-width letters; ​-‍ and ﻿ are invisible characters used to split words.
+    plain = re.sub("[​-‍﻿]", "", unicodedata.normalize("NFKC", text))
+    return bool(re.search(INJECTION, plain, re.I | re.M))
 
 
 def clean_input(text):
